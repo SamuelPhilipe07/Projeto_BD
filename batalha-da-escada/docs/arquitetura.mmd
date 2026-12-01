@@ -1,0 +1,30 @@
+flowchart LR
+  U([Usuário]) --> UI
+  subgraph UI["Interface gráfica — Streamlit (app/paginas)"]
+    P1[inicio.py<br/>Ranking]
+    P2[batalha.py<br/>Chaves e votação]
+    P3[cadastros.py<br/>CRUD das 12 tabelas]
+  end
+  subgraph PER["Camada de persistência (app/persistencia)"]
+    MAP[mapeamento.py<br/>Tabela / Campo<br/>objeto ↔ tabela]
+    REP[repositorio.py<br/>Repositorio<br/>listar · buscar · inserir<br/>atualizar · excluir]
+    TOR[torneio.py<br/>views · procedures<br/>voto · round]
+    CON[conexao.py<br/>psycopg2 · transação<br/>COMMIT / ROLLBACK]
+  end
+  subgraph DB["PostgreSQL — batalha_escada"]
+    T[(12 tabelas)]
+    TR{{6 triggers}}
+    SP[[2 procedures]]
+    V[/2 views/]
+  end
+  P3 --> REP
+  P1 --> TOR
+  P2 --> TOR
+  P2 --> REP
+  REP --> MAP
+  REP --> CON
+  TOR --> CON
+  CON -- "SQL parametrizado (%s)" --> T
+  CON -- "CALL" --> SP
+  CON -- "SELECT" --> V
+  T -. dispara .-> TR

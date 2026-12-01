@@ -1,0 +1,61 @@
+# =====================================================================
+#  Visual da Batalha da Escada — paleta roxo / amarelo / branco
+#  Tema claro e escuro: o usuário troca em  ⋮ (canto superior direito)
+#  → Settings → Theme  (Light / Dark / System)
+# =====================================================================
+
+[server]
+maxUploadSize = 20
+
+# ---------------------------------------------------------- comum aos dois
+[theme]
+font = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Bebas Neue:https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+headingFontWeights = [400, 400, 400, 600, 600, 600]
+headingFontSizes = ["3.2rem", "2.2rem", "1.6rem", "1.15rem", "1rem", "0.9rem"]
+baseRadius = "0.75rem"
+buttonRadius = "full"
+metricValueFontWeight = 700
+showWidgetBorder = true
+
+# ------------------------------------------------------------- tema CLARO
+[theme.light]
+primaryColor = "#7C3AED"                 # roxo
+backgroundColor = "#FFFFFF"              # branco
+secondaryBackgroundColor = "#F5F3FF"     # lilás bem claro (cards, inputs)
+textColor = "#1E1433"
+borderColor = "#E4DCFB"
+dataframeHeaderBackgroundColor = "#EDE7FE"
+linkColor = "#6D28D9"
+violetColor = "#7C3AED"
+yellowColor = "#CA8A04"
+yellowBackgroundColor = "#FEF9C3"
+yellowTextColor = "#854D0E"
+
+[theme.light.sidebar]
+backgroundColor = "#2E1065"              # roxo profundo
+secondaryBackgroundColor = "#3B1785"
+textColor = "#FFFFFF"
+primaryColor = "#FACC15"                 # amarelo
+borderColor = "#4C1D95"
+
+# ------------------------------------------------------------ tema ESCURO
+[theme.dark]
+primaryColor = "#8B5CF6"                 # roxo vivo
+backgroundColor = "#0F0A1E"              # preto arroxeado
+secondaryBackgroundColor = "#1C1433"
+textColor = "#F5F3FF"
+borderColor = "#2E2350"
+dataframeHeaderBackgroundColor = "#241A42"
+linkColor = "#C4B5FD"
+violetColor = "#A78BFA"
+yellowColor = "#FACC15"
+yellowBackgroundColor = "#3A2F0B"
+yellowTextColor = "#FDE047"
+
+[theme.dark.sidebar]
+backgroundColor = "#160E2B"
+secondaryBackgroundColor = "#221642"
+textColor = "#F5F3FF"
+primaryColor = "#FACC15"
+borderColor = "#2E2350"

@@ -1,0 +1,40 @@
+classDiagram
+  direction LR
+  class Tabela {
+    nome = "mc"
+    titulo = "MCs"
+    pk = "id_mc"
+    exibicao = "vulgo"
+    campos : list~Campo~
+  }
+  class Campo {
+    coluna : str
+    rotulo : str
+    tipo : str
+    obrigatorio : bool
+    fk_tabela : str
+    midia : str
+  }
+  class Repositorio {
+    t : Tabela
+    listar() list~dict~
+    buscar(id) dict
+    opcoes() list~dict~
+    inserir(dados) int
+    atualizar(id, dados)
+    excluir(id)
+  }
+  class mc {
+    <<tabela PostgreSQL>>
+    id_mc SERIAL PK
+    vulgo VARCHAR-60 UNIQUE NOT NULL
+    nome_civil VARCHAR-120 NOT NULL
+    data_nascimento DATE
+    regiao_administrativa VARCHAR-60
+    instagram VARCHAR-60
+    foto_perfil BYTEA
+  }
+  Tabela "1" *-- "6" Campo : descreve colunas
+  Repositorio --> Tabela : lê o mapeamento
+  Repositorio ..> mc : INSERT / SELECT / UPDATE / DELETE
+  Tabela ..> mc : nome = "mc"
