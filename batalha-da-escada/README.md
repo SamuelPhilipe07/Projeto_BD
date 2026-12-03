@@ -19,7 +19,7 @@ A Batalha da Escada movimenta a cultura hip-hop na universidade toda semana, mas
 
 ```bash
 # 1. baixar o projeto
-git clone https://github.com/SEU-USUARIO/batalha-da-escada.git
+git clone git clone https://github.com/SamuelPhilipe07/Projeto_BD.git
 cd batalha-da-escada
 
 # 2. instalar as bibliotecas
